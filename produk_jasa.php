@@ -1,9 +1,13 @@
 <?php
 
 //panggil file jasa.php
-require('./jasa.php');
+require_once('./jasa.php');
+require_once('./VirtualAccount.php');
+require_once('./Qris.php');
 
 use PRAKTIKUM\Marketplace\jasa;
+use PRAKTIKUM\Marketplace\VirtualAccount;
+use PRAKTIKUM\Marketplace\Qris;
 
 //object
 $produk = new jasa();
@@ -22,4 +26,4 @@ echo"<br/>";
 echo "total harga setelah pajak: Rp. ".$produk->total();
 
 echo "<br/>";
-echo "Metode Pembayaran: ". $produk->payment('qris');
+echo "Metode Pembayaran: ". $produk->payment(new Qris());
